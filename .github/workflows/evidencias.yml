@@ -74,8 +74,9 @@ jobs:
           corre E19.txt "curl -s -i http://localhost:8080/api/v1/salud"
           corre E19.txt "docker pull $IMAGEN:latest"
           corre E19.txt "docker images $IMAGEN"
-          python3 scripts/lab8/capturas.py pagina "https://github.com/${GITHUB_REPOSITORY}/pkgs/container/${IMAGEN##*/}" salidas/E19-paquete.png || true
-          python3 scripts/lab8/capturas.py pagina "https://github.com/${GITHUB_REPOSITORY}/actions/workflows/imagen.yml" salidas/E18-ejecuciones.png || true
+          python3 scripts/lab8/capturas.py vista "https://github.com/${GITHUB_REPOSITORY}/pkgs/container/${IMAGEN##*/}" salidas/E19-paquete.png || true
+          python3 scripts/lab8/capturas.py vista "https://github.com/${GITHUB_REPOSITORY}/actions/workflows/imagen.yml" salidas/E18-ejecuciones.png || true
+          python3 scripts/lab8/capturas.py seccion "https://github.com/${GITHUB_REPOSITORY}" "h2:has-text('Ejecutar con Docker Compose')" 1500 salidas/E17-readme.png || true
 
       - name: Publicar salidas
         if: always()
