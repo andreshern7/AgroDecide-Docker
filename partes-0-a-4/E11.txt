@@ -2,7 +2,7 @@ $ docker rm -f pg
 pg
 
 $ docker run -d --name pg --network red-lab -e POSTGRES_PASSWORD=clave-lab postgres:17
-94cfb94e1b676140260f5ba19df2fa8b408b543ac66ab741e3751c7327616632
+d0ea0bf6ebb401740f335a480f71229f550bab60898ec9a3eba6ba08c7450ba1
 
 $ docker exec pg psql -U postgres -c "CREATE TABLE equipo(id int, nombre text); INSERT INTO equipo VALUES (1, 'Portatil');"
 CREATE TABLE
@@ -19,7 +19,7 @@ $ docker rm -f pg
 pg
 
 $ docker run -d --name pg --network red-lab -e POSTGRES_PASSWORD=clave-lab postgres:17
-df2ea2c08a7770fe194af16a4525f3536bf96ab9d91a2eb02425370de4dc36e6
+d74e092a939285b65fb1276df1d7c7bd71876412f9a010605d0700c897c3638f
 
 $ docker exec pg psql -U postgres -c "SELECT * FROM equipo;"
 ERROR:  relation "equipo" does not exist

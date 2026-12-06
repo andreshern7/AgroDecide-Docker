@@ -2,7 +2,7 @@
   "collection": {
     "item": [
       {
-        "id": "7aaf34d7-f95a-43cf-ad48-58d697fde23d",
+        "id": "6bb8f805-9dee-4c9b-be39-b7f1fc9fcf3c",
         "name": "1. Salud",
         "request": {
           "url": {
@@ -26,19 +26,19 @@
           {
             "listen": "test",
             "script": {
-              "id": "1b846c3f-777b-41b2-ac67-d55d080c1e6e",
+              "id": "878c13eb-9d02-4a2e-91bb-f87e63a0113b",
               "type": "text/javascript",
               "exec": [
                 "pm.test('200 OK', () => pm.response.to.have.status(200));",
                 "pm.test('estado ok', () => pm.expect(pm.response.json().estado).to.eql('ok'));"
               ],
-              "_lastExecutionId": "f1ae18e6-7a9f-46be-a049-cb3cccf0bc45"
+              "_lastExecutionId": "5ef10f4e-c581-4400-8583-d5562e694aa8"
             }
           }
         ]
       },
       {
-        "id": "65ef2a6e-2c8f-497e-9cc2-e579b9108062",
+        "id": "807bf359-f1e4-4516-838a-4d033c3536dc",
         "name": "2. Inicio de sesión (administrador)",
         "request": {
           "url": {
@@ -73,7 +73,7 @@
           {
             "listen": "test",
             "script": {
-              "id": "f788fc7d-00ca-46ee-95a7-753eec096eee",
+              "id": "7d99d4e2-8efd-4e59-8870-dcec4c8fa082",
               "type": "text/javascript",
               "exec": [
                 "pm.test('200 OK', () => pm.response.to.have.status(200));",
@@ -81,13 +81,13 @@
                 "pm.test('token Bearer', () => pm.expect(datos.token_type).to.eql('Bearer'));",
                 "pm.collectionVariables.set('token', datos.access_token);"
               ],
-              "_lastExecutionId": "7af24a6e-9930-4fad-8b77-1b5483b9f05f"
+              "_lastExecutionId": "ee9ed333-56cb-4ac2-b418-c198e54216f9"
             }
           }
         ]
       },
       {
-        "id": "18d1ac98-06a2-47c5-a7a1-54f687745ddb",
+        "id": "7cffeee0-6db2-430f-9f0c-38f0634aa56d",
         "name": "3. Crear sensor",
         "request": {
           "url": {
@@ -127,20 +127,20 @@
           {
             "listen": "test",
             "script": {
-              "id": "a7b79b2e-6e31-45f6-900e-ab6b6138aa80",
+              "id": "a86d8d3d-7009-4103-8495-ac887d22d948",
               "type": "text/javascript",
               "exec": [
                 "pm.test('201 Created', () => pm.response.to.have.status(201));",
                 "pm.test('encabezado Location', () => pm.response.to.have.header('Location'));",
                 "pm.collectionVariables.set('sensor_id', pm.response.json().id);"
               ],
-              "_lastExecutionId": "fa766fa8-2578-40fb-82dd-04597f44c70a"
+              "_lastExecutionId": "effdf6f9-8779-49c9-a508-e95a06a6ef5f"
             }
           }
         ]
       },
       {
-        "id": "3fe0d6e5-e752-4cae-a5e6-ce03e87ac531",
+        "id": "86cfcec5-e05a-4286-a833-7bba52f761c2",
         "name": "4. Consultar el sensor creado",
         "request": {
           "url": {
@@ -171,13 +171,13 @@
           {
             "listen": "test",
             "script": {
-              "id": "d5b09114-f672-4781-b3d0-1b41a5713802",
+              "id": "0d45075f-1e78-4a49-ab52-ada1b1cae7dc",
               "type": "text/javascript",
               "exec": [
                 "pm.test('200 OK', () => pm.response.to.have.status(200));",
                 "pm.test('mismo sensor', () => pm.expect(pm.response.json().ubicacion).to.eql('Finca El Tomatal, Boyaca'));"
               ],
-              "_lastExecutionId": "52230a32-ee89-4c61-a4c9-74ddf40ef469"
+              "_lastExecutionId": "7dc5f605-5429-40a8-b09a-5b3c5e15228a"
             }
           }
         ]
@@ -212,7 +212,7 @@
       }
     ],
     "info": {
-      "_postman_id": "e5938e32-2a56-4f16-bfb9-c859409cab9d",
+      "_postman_id": "6eab2631-4fca-49c1-be42-5735c05e27ac",
       "name": "AgroDecide · Lab 8 Docker (flujo principal)",
       "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
       "description": {
@@ -222,17 +222,17 @@
     }
   },
   "environment": {
-    "id": "5a450933-7981-4f97-ba5c-15dd5edf8def",
+    "id": "5cabb290-af8b-46c5-820b-109c73726dcf",
     "values": [
       {
         "type": "any",
-        "value": "6d74955dcef0d292fd8fde3a",
+        "value": "aa8e00f14e14d8e7f37e7849",
         "key": "contrasena_admin"
       }
     ]
   },
   "globals": {
-    "id": "d54433b9-7f24-4b92-9645-6b7604832514",
+    "id": "7d7e626e-519d-4235-96e8-f560b76cac43",
     "values": []
   },
   "run": {
@@ -284,10 +284,10 @@
       }
     },
     "timings": {
-      "responseAverage": 26.25,
-      "responseMin": 19,
-      "responseMax": 43,
-      "responseSd": 9.883698700385398,
+      "responseAverage": 25,
+      "responseMin": 16,
+      "responseMax": 41,
+      "responseSd": 9.669539802906858,
       "dnsAverage": 0,
       "dnsMin": 0,
       "dnsMax": 0,
@@ -296,8 +296,8 @@
       "firstByteMin": 0,
       "firstByteMax": 0,
       "firstByteSd": 0,
-      "started": 1796569416061,
-      "completed": 1796569416250
+      "started": 1796569699396,
+      "completed": 1796569699580
     },
     "executions": [
       {
@@ -310,11 +310,11 @@
           "eof": false,
           "bof": true,
           "cr": false,
-          "ref": "8f0e2d50-8e19-4781-ac08-b3383562163f",
-          "httpRequestId": "3ad03b01-9428-45c7-89f9-11381bc8e17d"
+          "ref": "9927b53c-c0a8-481b-a633-4be0e6a20085",
+          "httpRequestId": "0258f7f8-9932-416e-9570-49bc6fb705ab"
         },
         "item": {
-          "id": "7aaf34d7-f95a-43cf-ad48-58d697fde23d",
+          "id": "6bb8f805-9dee-4c9b-be39-b7f1fc9fcf3c",
           "name": "1. Salud",
           "request": {
             "url": {
@@ -338,13 +338,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "1b846c3f-777b-41b2-ac67-d55d080c1e6e",
+                "id": "878c13eb-9d02-4a2e-91bb-f87e63a0113b",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('200 OK', () => pm.response.to.have.status(200));",
                   "pm.test('estado ok', () => pm.expect(pm.response.json().estado).to.eql('ok'));"
                 ],
-                "_lastExecutionId": "f1ae18e6-7a9f-46be-a049-cb3cccf0bc45"
+                "_lastExecutionId": "5ef10f4e-c581-4400-8583-d5562e694aa8"
               }
             }
           ]
@@ -382,7 +382,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "4048155f-86fe-4e6b-a521-7db52b9567c7",
+              "value": "09f86c9d-33f6-4f54-b271-ca6c6521760f",
               "system": true
             },
             {
@@ -408,13 +408,13 @@
           }
         },
         "response": {
-          "id": "cb1765e3-f614-4ddf-a8ec-84de62ec4dc0",
+          "id": "b6ec0775-10fd-4ab0-abec-923c68491dbb",
           "status": "OK",
           "code": 200,
           "header": [
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 15:03:36 GMT"
+              "value": "Sun, 06 Dec 2026 15:08:19 GMT"
             },
             {
               "key": "Server",
@@ -496,7 +496,7 @@
           "responseTime": 24,
           "responseSize": 46
         },
-        "id": "7aaf34d7-f95a-43cf-ad48-58d697fde23d",
+        "id": "6bb8f805-9dee-4c9b-be39-b7f1fc9fcf3c",
         "assertions": [
           {
             "assertion": "200 OK",
@@ -510,15 +510,15 @@
       },
       {
         "cursor": {
-          "ref": "ebac8984-e473-4cca-9f22-f9aab2aa18eb",
+          "ref": "2ce35a14-dae5-47af-a266-b0f939fac819",
           "length": 4,
           "cycles": 1,
           "position": 1,
           "iteration": 0,
-          "httpRequestId": "d01391f9-eb0c-4b00-b9bd-06c0f07bc0aa"
+          "httpRequestId": "f363e6ce-d4d8-4a5d-952a-b27e431d484a"
         },
         "item": {
-          "id": "65ef2a6e-2c8f-497e-9cc2-e579b9108062",
+          "id": "807bf359-f1e4-4516-838a-4d033c3536dc",
           "name": "2. Inicio de sesión (administrador)",
           "request": {
             "url": {
@@ -553,7 +553,7 @@
             {
               "listen": "test",
               "script": {
-                "id": "f788fc7d-00ca-46ee-95a7-753eec096eee",
+                "id": "7d99d4e2-8efd-4e59-8870-dcec4c8fa082",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('200 OK', () => pm.response.to.have.status(200));",
@@ -561,7 +561,7 @@
                   "pm.test('token Bearer', () => pm.expect(datos.token_type).to.eql('Bearer'));",
                   "pm.collectionVariables.set('token', datos.access_token);"
                 ],
-                "_lastExecutionId": "7af24a6e-9930-4fad-8b77-1b5483b9f05f"
+                "_lastExecutionId": "ee9ed333-56cb-4ac2-b418-c198e54216f9"
               }
             }
           ]
@@ -604,7 +604,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "92cb36e1-1ff0-49cb-b54a-0c65e8e56452",
+              "value": "a4e66f3d-5aaf-44dd-91f5-0f078b86f4c8",
               "system": true
             },
             {
@@ -631,7 +631,7 @@
           "method": "POST",
           "body": {
             "mode": "raw",
-            "raw": "{\n  \"correo\": \"admin@agrodecide.local\",\n  \"contrasena\": \"6d74955dcef0d292fd8fde3a\"\n}"
+            "raw": "{\n  \"correo\": \"admin@agrodecide.local\",\n  \"contrasena\": \"aa8e00f14e14d8e7f37e7849\"\n}"
           },
           "auth": {
             "type": "noauth",
@@ -639,13 +639,13 @@
           }
         },
         "response": {
-          "id": "7debc8fc-3c0d-4d9d-82a5-681191ef3c25",
+          "id": "8917a412-4b3f-4867-8a67-242f3020066a",
           "status": "OK",
           "code": 200,
           "header": [
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 15:03:36 GMT"
+              "value": "Sun, 06 Dec 2026 15:08:19 GMT"
             },
             {
               "key": "Server",
@@ -819,9 +819,9 @@
               89,
               53,
               78,
-              68,
-              69,
-              50,
+              106,
+              107,
+              53,
               76,
               67,
               74,
@@ -841,55 +841,55 @@
               78,
               122,
               65,
-              122,
-              77,
+              49,
+              79,
               84,
-              90,
+              108,
               57,
               46,
-              95,
-              72,
-              55,
-              88,
-              114,
-              82,
-              49,
-              90,
-              51,
-              53,
-              80,
-              74,
-              72,
-              71,
-              81,
-              76,
-              73,
-              113,
-              86,
-              95,
               104,
-              74,
-              89,
-              110,
-              106,
-              97,
-              109,
-              119,
-              97,
-              100,
-              88,
-              90,
-              101,
-              88,
-              89,
-              109,
-              78,
-              111,
-              109,
-              49,
-              52,
+              114,
               57,
+              77,
+              77,
+              73,
+              121,
+              80,
+              122,
+              114,
+              69,
+              85,
+              87,
+              104,
+              97,
+              90,
+              86,
+              71,
+              48,
+              87,
+              51,
+              69,
+              120,
+              69,
+              101,
+              102,
+              120,
+              100,
+              84,
+              99,
               52,
+              98,
+              122,
+              85,
+              117,
+              45,
+              84,
+              87,
+              95,
+              68,
+              51,
+              80,
+              107,
               34,
               44,
               32,
@@ -938,10 +938,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 43,
+          "responseTime": 41,
           "responseSize": 260
         },
-        "id": "65ef2a6e-2c8f-497e-9cc2-e579b9108062",
+        "id": "807bf359-f1e4-4516-838a-4d033c3536dc",
         "assertions": [
           {
             "assertion": "200 OK",
@@ -955,15 +955,15 @@
       },
       {
         "cursor": {
-          "ref": "3ffe1f4d-7e3f-4407-8d96-efdcc37fccf7",
+          "ref": "580b5b89-bb7f-41ac-b26c-c70ba5a62646",
           "length": 4,
           "cycles": 1,
           "position": 2,
           "iteration": 0,
-          "httpRequestId": "a32ef912-e1d9-4cce-a4d9-a56ef2418652"
+          "httpRequestId": "6f12c081-8f9f-4664-a240-adb49cad74af"
         },
         "item": {
-          "id": "18d1ac98-06a2-47c5-a7a1-54f687745ddb",
+          "id": "7cffeee0-6db2-430f-9f0c-38f0634aa56d",
           "name": "3. Crear sensor",
           "request": {
             "url": {
@@ -1003,14 +1003,14 @@
             {
               "listen": "test",
               "script": {
-                "id": "a7b79b2e-6e31-45f6-900e-ab6b6138aa80",
+                "id": "a86d8d3d-7009-4103-8495-ac887d22d948",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('201 Created', () => pm.response.to.have.status(201));",
                   "pm.test('encabezado Location', () => pm.response.to.have.header('Location'));",
                   "pm.collectionVariables.set('sensor_id', pm.response.json().id);"
                 ],
-                "_lastExecutionId": "fa766fa8-2578-40fb-82dd-04597f44c70a"
+                "_lastExecutionId": "effdf6f9-8779-49c9-a508-e95a06a6ef5f"
               }
             }
           ]
@@ -1037,7 +1037,7 @@
             },
             {
               "key": "Authorization",
-              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhZ3JvZGVjaWRlIiwiYXVkIjoiYWdyb2RlY2lkZS1hcGkiLCJzdWIiOiIxIiwiaWF0IjoxNzk2NTY5NDE2LCJleHAiOjE3OTY1NzAzMTZ9._H7XrR1Z35PJHGQLIqV_hJYnjamwadXZeXYmNom1494",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhZ3JvZGVjaWRlIiwiYXVkIjoiYWdyb2RlY2lkZS1hcGkiLCJzdWIiOiIxIiwiaWF0IjoxNzk2NTY5Njk5LCJleHAiOjE3OTY1NzA1OTl9.hr9MMIyPzrEUWhaZVG0W3ExEefxdTc4bzUu-TW_D3Pk",
               "system": true
             },
             {
@@ -1057,7 +1057,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "36d15a73-e32c-49ce-9de3-f35a5be5a61f",
+              "value": "2dca404f-ca56-4ea3-98a2-1b98b7c9c70c",
               "system": true
             },
             {
@@ -1091,20 +1091,20 @@
             "bearer": [
               {
                 "type": "string",
-                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhZ3JvZGVjaWRlIiwiYXVkIjoiYWdyb2RlY2lkZS1hcGkiLCJzdWIiOiIxIiwiaWF0IjoxNzk2NTY5NDE2LCJleHAiOjE3OTY1NzAzMTZ9._H7XrR1Z35PJHGQLIqV_hJYnjamwadXZeXYmNom1494",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhZ3JvZGVjaWRlIiwiYXVkIjoiYWdyb2RlY2lkZS1hcGkiLCJzdWIiOiIxIiwiaWF0IjoxNzk2NTY5Njk5LCJleHAiOjE3OTY1NzA1OTl9.hr9MMIyPzrEUWhaZVG0W3ExEefxdTc4bzUu-TW_D3Pk",
                 "key": "token"
               }
             ]
           }
         },
         "response": {
-          "id": "2d9c02de-ec95-4774-ad27-bfd4a8316a6f",
+          "id": "409b9b06-811e-4150-a348-26cfbc14cc35",
           "status": "Created",
           "code": 201,
           "header": [
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 15:03:36 GMT"
+              "value": "Sun, 06 Dec 2026 15:08:19 GMT"
             },
             {
               "key": "Server",
@@ -1268,7 +1268,7 @@
           "responseTime": 19,
           "responseSize": 124
         },
-        "id": "18d1ac98-06a2-47c5-a7a1-54f687745ddb",
+        "id": "7cffeee0-6db2-430f-9f0c-38f0634aa56d",
         "assertions": [
           {
             "assertion": "201 Created",
@@ -1282,15 +1282,15 @@
       },
       {
         "cursor": {
-          "ref": "9b53cc53-db31-4f82-94ef-f647a51e659b",
+          "ref": "7717626d-fc00-4fb2-83db-f81583048fba",
           "length": 4,
           "cycles": 1,
           "position": 3,
           "iteration": 0,
-          "httpRequestId": "6b15730b-c6eb-4945-b912-3c115aa969bb"
+          "httpRequestId": "3bb23119-1327-45a6-bda8-f15e1c59b813"
         },
         "item": {
-          "id": "3fe0d6e5-e752-4cae-a5e6-ce03e87ac531",
+          "id": "86cfcec5-e05a-4286-a833-7bba52f761c2",
           "name": "4. Consultar el sensor creado",
           "request": {
             "url": {
@@ -1321,13 +1321,13 @@
             {
               "listen": "test",
               "script": {
-                "id": "d5b09114-f672-4781-b3d0-1b41a5713802",
+                "id": "0d45075f-1e78-4a49-ab52-ada1b1cae7dc",
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('200 OK', () => pm.response.to.have.status(200));",
                   "pm.test('mismo sensor', () => pm.expect(pm.response.json().ubicacion).to.eql('Finca El Tomatal, Boyaca'));"
                 ],
-                "_lastExecutionId": "52230a32-ee89-4c61-a4c9-74ddf40ef469"
+                "_lastExecutionId": "7dc5f605-5429-40a8-b09a-5b3c5e15228a"
               }
             }
           ]
@@ -1351,7 +1351,7 @@
           "header": [
             {
               "key": "Authorization",
-              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhZ3JvZGVjaWRlIiwiYXVkIjoiYWdyb2RlY2lkZS1hcGkiLCJzdWIiOiIxIiwiaWF0IjoxNzk2NTY5NDE2LCJleHAiOjE3OTY1NzAzMTZ9._H7XrR1Z35PJHGQLIqV_hJYnjamwadXZeXYmNom1494",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhZ3JvZGVjaWRlIiwiYXVkIjoiYWdyb2RlY2lkZS1hcGkiLCJzdWIiOiIxIiwiaWF0IjoxNzk2NTY5Njk5LCJleHAiOjE3OTY1NzA1OTl9.hr9MMIyPzrEUWhaZVG0W3ExEefxdTc4bzUu-TW_D3Pk",
               "system": true
             },
             {
@@ -1371,7 +1371,7 @@
             },
             {
               "key": "Postman-Token",
-              "value": "991ea947-abce-4991-8239-6ad338d0752a",
+              "value": "677f75d6-fcd2-4c3d-bf90-bcf66edd6137",
               "system": true
             },
             {
@@ -1396,20 +1396,20 @@
             "bearer": [
               {
                 "type": "string",
-                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhZ3JvZGVjaWRlIiwiYXVkIjoiYWdyb2RlY2lkZS1hcGkiLCJzdWIiOiIxIiwiaWF0IjoxNzk2NTY5NDE2LCJleHAiOjE3OTY1NzAzMTZ9._H7XrR1Z35PJHGQLIqV_hJYnjamwadXZeXYmNom1494",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhZ3JvZGVjaWRlIiwiYXVkIjoiYWdyb2RlY2lkZS1hcGkiLCJzdWIiOiIxIiwiaWF0IjoxNzk2NTY5Njk5LCJleHAiOjE3OTY1NzA1OTl9.hr9MMIyPzrEUWhaZVG0W3ExEefxdTc4bzUu-TW_D3Pk",
                 "key": "token"
               }
             ]
           }
         },
         "response": {
-          "id": "329f6c9e-7eef-46d5-8bef-d30de457fb84",
+          "id": "4ca2e1e1-c954-46d6-9efe-9204ead0d973",
           "status": "OK",
           "code": 200,
           "header": [
             {
               "key": "Date",
-              "value": "Sun, 06 Dec 2026 15:03:36 GMT"
+              "value": "Sun, 06 Dec 2026 15:08:19 GMT"
             },
             {
               "key": "Server",
@@ -1566,10 +1566,10 @@
             ]
           },
           "cookie": [],
-          "responseTime": 19,
+          "responseTime": 16,
           "responseSize": 124
         },
-        "id": "3fe0d6e5-e752-4cae-a5e6-ce03e87ac531",
+        "id": "86cfcec5-e05a-4286-a833-7bba52f761c2",
         "assertions": [
           {
             "assertion": "200 OK",

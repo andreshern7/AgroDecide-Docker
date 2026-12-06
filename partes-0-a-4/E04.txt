@@ -7,7 +7,7 @@ $ docker rm -f web
 web
 
 $ docker run -d -p 8080:80 --name web nginx:alpine
-3d2840fa224b614820bf1345c5fd140f847f07a00b59493958bf33b70f4250cb
+4c9b983b2f85b960892508253abc6b0dfb6bc8206de0e990c9b21e9029fc1609
 
 $ curl -s http://localhost:8080 | grep -o '<h1>.*</h1>'
 <h1>Welcome to nginx!</h1>

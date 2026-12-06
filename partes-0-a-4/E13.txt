@@ -22,7 +22,7 @@ services:
 
   migrate: # aplica el esquema con Alembic usando el rol agro_migrator y termina
     build: .
-    entrypoint: ["python", "-m", "alembic", "upgrade", "head"]
+    entrypoint: ["sh", "-c", "python -m alembic upgrade head && python -m alembic current"]
     environment:
       AGRODECIDE_MIGRATION_DB_URL: postgresql+psycopg://agro_migrator:${DB_MIGRATOR_PASSWORD}@db:5432/agrodecide # "db" es el nombre del servicio
     depends_on:

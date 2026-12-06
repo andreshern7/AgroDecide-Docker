@@ -31,21 +31,21 @@ local     agrodecide-docker_datos-db
 $ docker compose up -d
  Network agrodecide-docker_default Creating 
  Network agrodecide-docker_default Created 
- Container agrodecide-docker-db-1 Creating 
  Container agrodecide-docker-adminer-1 Creating 
- Container agrodecide-docker-adminer-1 Created 
+ Container agrodecide-docker-db-1 Creating 
  Container agrodecide-docker-db-1 Created 
  Container agrodecide-docker-migrate-1 Creating 
+ Container agrodecide-docker-adminer-1 Created 
  Container agrodecide-docker-migrate-1 Created 
  Container agrodecide-docker-api-1 Creating 
  Container agrodecide-docker-api-1 Created 
  Container agrodecide-docker-web-1 Creating 
  Container agrodecide-docker-web-1 Created 
- Container agrodecide-docker-db-1 Starting 
  Container agrodecide-docker-adminer-1 Starting 
+ Container agrodecide-docker-db-1 Starting 
+ Container agrodecide-docker-adminer-1 Started 
  Container agrodecide-docker-db-1 Started 
  Container agrodecide-docker-db-1 Waiting 
- Container agrodecide-docker-adminer-1 Started 
  Container agrodecide-docker-db-1 Healthy 
  Container agrodecide-docker-migrate-1 Starting 
  Container agrodecide-docker-migrate-1 Started 
@@ -101,26 +101,26 @@ $ docker compose up -d
  Network agrodecide-docker_default Created 
  Volume agrodecide-docker_datos-db Creating 
  Volume agrodecide-docker_datos-db Created 
- Container agrodecide-docker-adminer-1 Creating 
  Container agrodecide-docker-db-1 Creating 
+ Container agrodecide-docker-adminer-1 Creating 
  Container agrodecide-docker-db-1 Created 
- Container agrodecide-docker-migrate-1 Creating 
  Container agrodecide-docker-adminer-1 Created 
+ Container agrodecide-docker-migrate-1 Creating 
  Container agrodecide-docker-migrate-1 Created 
  Container agrodecide-docker-api-1 Creating 
  Container agrodecide-docker-api-1 Created 
  Container agrodecide-docker-web-1 Creating 
  Container agrodecide-docker-web-1 Created 
- Container agrodecide-docker-db-1 Starting 
  Container agrodecide-docker-adminer-1 Starting 
+ Container agrodecide-docker-db-1 Starting 
  Container agrodecide-docker-adminer-1 Started 
  Container agrodecide-docker-db-1 Started 
  Container agrodecide-docker-db-1 Waiting 
  Container agrodecide-docker-db-1 Healthy 
  Container agrodecide-docker-migrate-1 Starting 
  Container agrodecide-docker-migrate-1 Started 
- Container agrodecide-docker-db-1 Waiting 
  Container agrodecide-docker-migrate-1 Waiting 
+ Container agrodecide-docker-db-1 Waiting 
  Container agrodecide-docker-db-1 Healthy 
  Container agrodecide-docker-migrate-1 Exited 
  Container agrodecide-docker-api-1 Starting 
@@ -144,7 +144,7 @@ $ docker compose exec -T db psql -U "$DB_USER" -d agrodecide -c "SELECT count(*)
 $ docker compose logs db | grep -E 'initdb|01-roles|ready to accept' | tail -6
 db-1  | initdb: warning: enabling "trust" authentication for local connections
 db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
-db-1  | 2026-12-06 15:04:20.278 UTC [47] LOG:  database system is ready to accept connections
+db-1  | 2026-12-06 15:09:04.560 UTC [49] LOG:  database system is ready to accept connections
 db-1  | /usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/01-roles.sh
-db-1  | 2026-12-06 15:04:20.677 UTC [1] LOG:  database system is ready to accept connections
+db-1  | 2026-12-06 15:09:04.950 UTC [1] LOG:  database system is ready to accept connections
 

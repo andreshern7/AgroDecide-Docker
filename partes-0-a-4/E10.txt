@@ -1,5 +1,5 @@
 $ docker network create red-lab
-97b22fdcad682b80a99ed25338e9327e31e6dd4aa3e7af89d44afed24f2f05ca
+cd5b7a087c8493eaef904ecb7b662e5bfa1ca8b76224cd43980305b7d1d55ce1
 
 $ docker volume create datos-lab
 datos-lab
@@ -8,38 +8,38 @@ $ docker run -d --name pg --network red-lab -e POSTGRES_PASSWORD=clave-lab -v da
 Unable to find image 'postgres:17' locally
 17: Pulling from library/postgres
 a7589d02dec6: Pulling fs layer
-5560a5ec5caf: Pulling fs layer
-09a41098055b: Pulling fs layer
-9c65968cf2ec: Pulling fs layer
-2149995cda83: Pulling fs layer
-41741ad8f18b: Pulling fs layer
-6c01c7b031f6: Pulling fs layer
-7bc04a78df3b: Pulling fs layer
-cab0e189e71d: Pulling fs layer
-bc01b986a545: Pulling fs layer
-c5d30bae042e: Pulling fs layer
 56af9fffdfa1: Pulling fs layer
-56af9fffdfa1: Download complete
-a7589d02dec6: Download complete
-7bc04a78df3b: Download complete
-9c65968cf2ec: Download complete
-2149995cda83: Download complete
-41741ad8f18b: Download complete
-6c01c7b031f6: Download complete
+9c65968cf2ec: Pulling fs layer
+7bc04a78df3b: Pulling fs layer
+c5d30bae042e: Pulling fs layer
+09a41098055b: Pulling fs layer
+2149995cda83: Pulling fs layer
+cab0e189e71d: Pulling fs layer
+6c01c7b031f6: Pulling fs layer
+41741ad8f18b: Pulling fs layer
+bc01b986a545: Pulling fs layer
+5560a5ec5caf: Pulling fs layer
 c5d30bae042e: Download complete
-cab0e189e71d: Download complete
+a7589d02dec6: Download complete
+56af9fffdfa1: Download complete
+41741ad8f18b: Download complete
+7bc04a78df3b: Download complete
+6c01c7b031f6: Download complete
+9c65968cf2ec: Download complete
 c5d30bae042e: Pull complete
-5560a5ec5caf: Download complete
 09a41098055b: Download complete
+2149995cda83: Download complete
+cab0e189e71d: Download complete
 66b88252486e: Download complete
+5560a5ec5caf: Download complete
 817f3e423ed6: Download complete
 09a41098055b: Pull complete
 cab0e189e71d: Pull complete
 bc01b986a545: Download complete
-5560a5ec5caf: Pull complete
 7bc04a78df3b: Pull complete
 9c65968cf2ec: Pull complete
 2149995cda83: Pull complete
+5560a5ec5caf: Pull complete
 56af9fffdfa1: Pull complete
 41741ad8f18b: Pull complete
 6c01c7b031f6: Pull complete
@@ -47,7 +47,7 @@ bc01b986a545: Pull complete
 a7589d02dec6: Pull complete
 Digest: sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
 Status: Downloaded newer image for postgres:17
-13700ad3d043ea15d6477cceaa2f38551c1f2064751b82ff1ac48b7ac1e73e4f
+8c350323b24964c85d94752d3e3bd91e778cc913ef83220058ba5ecfd79dc6c2
 
 $ docker exec pg psql -U postgres -c "CREATE TABLE equipo(id int, nombre text); INSERT INTO equipo VALUES (1, 'Portatil');"
 CREATE TABLE
@@ -57,7 +57,7 @@ $ docker rm -f pg
 pg
 
 $ docker run -d --name pg --network red-lab -e POSTGRES_PASSWORD=clave-lab -v datos-lab:/var/lib/postgresql/data postgres:17
-f11c0783c9cce58ee083b41a593dafe7b14c915fc3a890e9f44a0ffef41c419b
+7330ddd253e3aed18fd57fa0aa9adc10dfb74e0d8ca5ac9ec3bd0e7aaefc5e2e
 
 $ docker exec pg psql -U postgres -c "SELECT * FROM equipo;"
  id |  nombre  
