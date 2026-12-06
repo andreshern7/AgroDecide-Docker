@@ -71,7 +71,7 @@ jobs:
           corre E19.txt "docker run -d -p 8080:8080 --name api -e AGRODECIDE_JWT_SECRET=\$(openssl rand -hex 32) $IMAGEN:$VERSION"
           for _ in $(seq 1 30); do curl -fsS http://localhost:8080/api/v1/salud >/dev/null 2>&1 && break; sleep 1; done
           corre E19.txt "docker ps"
-          corre E19.txt "curl -i http://localhost:8080/api/v1/salud"
+          corre E19.txt "curl -s -i http://localhost:8080/api/v1/salud"
           corre E19.txt "docker pull $IMAGEN:latest"
           corre E19.txt "docker images $IMAGEN"
           python3 scripts/lab8/capturas.py pagina "https://github.com/${GITHUB_REPOSITORY}/pkgs/container/${IMAGEN##*/}" salidas/E19-paquete.png || true

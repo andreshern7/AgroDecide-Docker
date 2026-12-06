@@ -76,7 +76,7 @@ corre E07.txt 'docker run -d -p 8080:8080 --name api -e AGRODECIDE_JWT_SECRET=$(
 espera_url http://localhost:8080/api/v1/salud
 corre E07.txt "docker ps"
 corre E07.txt "docker logs api"
-corre E07.txt "curl -i http://localhost:8080/api/v1/salud"
+corre E07.txt "curl -s -i http://localhost:8080/api/v1/salud"
 corre E08.txt "docker build --progress=plain -f Dockerfile.simple -t agrodecide-api:simple ." >/dev/null
 # El log del build simple es largo: en E08 basta el resultado y docker images.
 corre E08.txt "docker images agrodecide-api"
