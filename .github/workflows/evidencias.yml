@@ -1,12 +1,12 @@
 # Ejecuta los comandos del Laboratorio 8 en un runner con Docker y guarda
 # las salidas (texto y capturas del navegador) en la rama lab8-salidas.
-#  - Partes 0 a 4: al subir una etiqueta evidencias-* (o a mano).
-#  - Parte 5: cuando termina el workflow "Imagen" o con una etiqueta evidencias-p5-*.
+#  - Partes 0 a 4: al subir una rama evidencias/* (o a mano).
+#  - Parte 5: cuando termina el workflow "Imagen" o al subir una rama evidencias-p5/*.
 name: Evidencias Lab 8
 on:
   workflow_dispatch:
   push:
-    tags: ['evidencias-*']
+    branches: ['evidencias/**', 'evidencias-p5/**']
   workflow_run:
     workflows: [Imagen]
     types: [completed]
@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   partes-0-a-4:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && !startsWith(github.ref_name, 'evidencias-p5'))
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.ref_name, 'evidencias/'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -48,7 +48,7 @@ jobs:
   parte-5:
     if: >-
       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
-      (github.event_name == 'push' && startsWith(github.ref_name, 'evidencias-p5'))
+      (github.event_name == 'push' && startsWith(github.ref_name, 'evidencias-p5/'))
     runs-on: ubuntu-latest
     env:
       VERSION: v0.8.0
