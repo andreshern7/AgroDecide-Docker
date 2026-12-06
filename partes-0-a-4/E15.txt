@@ -1,0 +1,63 @@
+$ printf "%s\n%s\n" "$ADMIN_PASS" "$ADMIN_PASS" | docker compose exec -T api python -m agrodecide crear-admin admin@agrodecide.local
+/usr/local/lib/python3.12/getpass.py:91: GetPassWarning: Can not control echo on the terminal.
+  passwd = fallback_getpass(prompt, stream)
+Warning: Password input may be echoed.
+Contraseña del administrador: 
+Warning: Password input may be echoed.
+Repetir contraseña: 
+Administrador creado.
+
+$ newman run postman/Lab8-Docker.postman_collection.json --env-var "contrasena_admin=$ADMIN_PASS" --reporters cli,json --reporter-json-export salidas/newman.json
+(node:7750) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+AgroDecide · Lab 8 Docker (flujo principal)
+
+→ 1. Salud
+  GET http://localhost:8080/api/v1/salud [200 OK, 281B, 24ms]
+  ✓  200 OK
+  ✓  estado ok
+
+→ 2. Inicio de sesión (administrador)
+  POST http://localhost:8080/api/v1/auth/login [200 OK, 496B, 43ms]
+  ✓  200 OK
+  ✓  token Bearer
+
+→ 3. Crear sensor
+  POST http://localhost:8080/api/v1/sensores [201 Created, 395B, 19ms]
+  ✓  201 Created
+  ✓  encabezado Location
+
+→ 4. Consultar el sensor creado
+  GET http://localhost:8080/api/v1/sensores/1 [200 OK, 360B, 19ms]
+  ✓  200 OK
+  ✓  mismo sensor
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │                4 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │                4 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │                8 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 189ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 554B (approx)                            │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 26ms [min: 19ms, max: 43ms, s.d.: 9ms] │
+└───────────────────────────────────────────────────────────────┘
+
+$ docker compose exec -T db psql -U "$DB_USER" -d agrodecide -c "SELECT * FROM prototipo.sensores;"
+ id |                nombre                |        ubicacion         | profundidad_cm 
+----+--------------------------------------+--------------------------+----------------
+  1 | Sensor humedad lote 1 (Lab 8 Docker) | Finca El Tomatal, Boyaca |             20
+(1 row)
+
+

@@ -1,0 +1,19 @@
+$ docker run --rm --network red-lab postgres:17 pg_isready -h pg
+pg:5432 - accepting connections
+
+$ docker run --rm --network red-lab postgres:17 pg_isready -h localhost
+localhost:5432 - no response
+
+$ docker network inspect red-lab --format '{{range .Containers}}{{.Name}} -> {{.IPv4Address}}{{println}}{{end}}'
+pg -> 172.18.0.2/16
+
+
+$ docker rm -f pg
+pg
+
+$ docker volume rm datos-lab
+datos-lab
+
+$ docker network rm red-lab
+red-lab
+

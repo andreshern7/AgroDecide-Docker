@@ -1,0 +1,255 @@
+$ docker compose up -d --build
+ Image adminer Pulling 
+ b14dc9c9c1fa Pulling fs layer 0B
+ c932ac8aa6b0 Pulling fs layer 0B
+ 871a009647c4 Pulling fs layer 0B
+ b1689a373ba1 Pulling fs layer 0B
+ ae2fcf5a9489 Pulling fs layer 0B
+ ddb7145195bb Pulling fs layer 0B
+ 395f6509e304 Pulling fs layer 0B
+ a5eab10fe0da Pulling fs layer 0B
+ 7c80d7d1454d Pulling fs layer 0B
+ 236306e915f8 Pulling fs layer 0B
+ 36c543e9a314 Pulling fs layer 0B
+ b8a0e2087a6e Pulling fs layer 0B
+ c939b9db3a64 Pulling fs layer 0B
+ 7b7d3766de81 Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ 4f4fb700ef54 Already exists 0B
+ c939b9db3a64 Download complete 0B
+ b1689a373ba1 Download complete 0B
+ 7c80d7d1454d Download complete 0B
+ 236306e915f8 Download complete 0B
+ c932ac8aa6b0 Download complete 0B
+ ddb7145195bb Download complete 0B
+ b14dc9c9c1fa Download complete 0B
+ 871a009647c4 Downloading 15.17MB
+ ae2fcf5a9489 Download complete 0B
+ 7b7d3766de81 Download complete 0B
+ 395f6509e304 Download complete 0B
+ a5eab10fe0da Download complete 0B
+ 36c543e9a314 Downloading 10.49MB
+ b8a0e2087a6e Download complete 0B
+ c939b9db3a64 Extracting 1B
+ 871a009647c4 Download complete 0B
+ 36c543e9a314 Download complete 0B
+ ed954d5a9dcc Download complete 0B
+ c939b9db3a64 Extracting 1B
+ c939b9db3a64 Pull complete 0B
+ b1689a373ba1 Pull complete 0B
+ c932ac8aa6b0 Pull complete 0B
+ 395f6509e304 Pull complete 0B
+ 871a009647c4 Pull complete 0B
+ 36c543e9a314 Extracting 1B
+ 36c543e9a314 Extracting 1B
+ 36c543e9a314 Extracting 1B
+ 36c543e9a314 Extracting 1B
+ 36c543e9a314 Extracting 1B
+ 36c543e9a314 Extracting 1B
+ 4f4fb700ef54 Pull complete 0B
+ 7c80d7d1454d Pull complete 0B
+ 236306e915f8 Extracting 1B
+ ddb7145195bb Pull complete 0B
+ ae2fcf5a9489 Pull complete 0B
+ 7b7d3766de81 Pull complete 0B
+ a5eab10fe0da Pull complete 0B
+ b8a0e2087a6e Pull complete 0B
+ 36c543e9a314 Pull complete 0B
+ 236306e915f8 Pull complete 0B
+ b14dc9c9c1fa Pull complete 0B
+ Image adminer Pulled 
+ Image agrodecide-docker-migrate Building 
+ Image agrodecide-docker-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.06kB done
+#1 DONE 0.0s
+
+#2 [migrate internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.19kB done
+#2 DONE 0.0s
+
+#3 [api internal] load metadata for docker.io/library/python:3.12
+#3 DONE 0.1s
+
+#4 [migrate internal] load metadata for docker.io/library/python:3.12-slim
+#4 DONE 0.1s
+
+#5 [api internal] load .dockerignore
+#5 transferring context: 341B done
+#5 DONE 0.0s
+
+#6 [migrate internal] load build context
+#6 DONE 0.0s
+
+#7 [migrate build 1/4] FROM docker.io/library/python:3.12@sha256:cdc9be880719e3c7b313f29e76c1ace1732d0c3631bea462a113f8bd210302ab
+#7 resolve docker.io/library/python:3.12@sha256:cdc9be880719e3c7b313f29e76c1ace1732d0c3631bea462a113f8bd210302ab 0.0s done
+#7 DONE 0.0s
+
+#8 [api stage-1 1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#8 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#8 DONE 0.0s
+
+#6 [migrate internal] load build context
+#6 transferring context: 22.39kB done
+#6 DONE 0.0s
+
+#9 [api build 2/4] WORKDIR /app
+#9 CACHED
+
+#10 [api build 3/4] COPY . .
+#10 DONE 0.1s
+
+#11 [api build 4/4] RUN pip install --no-cache-dir --prefix=/install -r requirements-2.0.txt  && python -m compileall -q agrodecide backend   # las pruebas ya corren en CI
+#11 1.468 Collecting psycopg>=3.2 (from psycopg[binary]>=3.2->-r requirements-2.0.txt (line 3))
+#11 1.490   Downloading psycopg-3.3.9-py3-none-any.whl.metadata (4.4 kB)
+#11 1.511 Collecting argon2-cffi>=23.1 (from -r requirements-2.0.txt (line 4))
+#11 1.514   Downloading argon2_cffi-25.1.0-py3-none-any.whl.metadata (4.1 kB)
+#11 1.537 Collecting alembic>=1.13 (from -r requirements-2.0.txt (line 5))
+#11 1.541   Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+#11 1.848 Collecting SQLAlchemy>=2.0 (from -r requirements-2.0.txt (line 6))
+#11 1.853   Downloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+#11 1.876 Collecting typing-extensions>=4.6 (from psycopg>=3.2->psycopg[binary]>=3.2->-r requirements-2.0.txt (line 3))
+#11 1.882   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#11 1.895 Collecting argon2-cffi-bindings (from argon2-cffi>=23.1->-r requirements-2.0.txt (line 4))
+#11 1.898   Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+#11 1.912 Collecting Mako (from alembic>=1.13->-r requirements-2.0.txt (line 5))
+#11 1.915   Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+#11 2.056 Collecting psycopg-binary==3.3.9 (from psycopg[binary]>=3.2->-r requirements-2.0.txt (line 3))
+#11 2.060   Downloading psycopg_binary-3.3.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+#11 2.148 Collecting cffi>=1.0.1 (from argon2-cffi-bindings->argon2-cffi>=23.1->-r requirements-2.0.txt (line 4))
+#11 2.152   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#11 2.198 Collecting MarkupSafe>=2.0 (from Mako->alembic>=1.13->-r requirements-2.0.txt (line 5))
+#11 2.202   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#11 2.210 Collecting pycparser (from cffi>=1.0.1->argon2-cffi-bindings->argon2-cffi>=23.1->-r requirements-2.0.txt (line 4))
+#11 2.214   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#11 2.221 Downloading psycopg-3.3.9-py3-none-any.whl (219 kB)
+#11 2.228 Downloading argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+#11 2.232 Downloading alembic-1.20.1-py3-none-any.whl (270 kB)
+#11 2.238 Downloading sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.8 MB)
+#11 2.252    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 442.4 MB/s eta 0:00:00
+#11 2.257 Downloading psycopg_binary-3.3.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+#11 2.269    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 481.0 MB/s eta 0:00:00
+#11 2.273 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#11 2.277 Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (26 kB)
+#11 2.281 Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+#11 2.284 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#11 2.289 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#11 2.294 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#11 2.334 Installing collected packages: typing-extensions, pycparser, psycopg-binary, MarkupSafe, SQLAlchemy, psycopg, Mako, cffi, argon2-cffi-bindings, alembic, argon2-cffi
+#11 4.082 Successfully installed Mako-1.4.3 MarkupSafe-3.0.4 SQLAlchemy-2.1.10 alembic-1.20.1 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 cffi-2.1.1 psycopg-3.3.9 psycopg-binary-3.3.9 pycparser-3.12 typing-extensions-4.16.0
+#11 4.082 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#11 4.159 
+#11 4.159 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#11 4.159 [notice] To update, run: pip install --upgrade pip
+#11 DONE 4.4s
+
+#12 [migrate stage-1 2/9] WORKDIR /app
+#12 CACHED
+
+#13 [migrate stage-1 3/9] RUN useradd --system --uid 1001 app  && mkdir -p /app/datos && chown app /app/datos   # no ejecutar como root
+#13 CACHED
+
+#12 [api stage-1 2/9] WORKDIR /app
+#12 CACHED
+
+#13 [api stage-1 3/9] RUN useradd --system --uid 1001 app  && mkdir -p /app/datos && chown app /app/datos   # no ejecutar como root
+#13 CACHED
+
+#14 [api stage-1 4/9] COPY --from=build /install /usr/local
+#14 DONE 0.2s
+
+#15 [migrate stage-1 5/9] COPY --from=build /app/agrodecide ./agrodecide
+#15 DONE 0.0s
+
+#16 [migrate stage-1 6/9] COPY --from=build /app/backend ./backend
+#16 DONE 0.0s
+
+#17 [migrate stage-1 7/9] COPY --from=build /app/alembic ./alembic
+#17 DONE 0.0s
+
+#18 [api stage-1 8/9] COPY --from=build /app/alembic.ini /app/openapi.yaml ./
+#18 DONE 0.0s
+
+#19 [api stage-1 9/9] COPY --from=build /app/database ./database
+#19 DONE 0.0s
+
+#20 [migrate] exporting to image
+#20 exporting layers
+#20 exporting layers 1.7s done
+#20 exporting manifest sha256:a2f9112a237c6761053f39ad6ddf60150885029ef6de4761b88887a7d78cfd69 done
+#20 exporting config sha256:7c2211823b9e126c1b49a00c8eb26285c4130d74a89f382d46cd9e9c427805a1 done
+#20 exporting attestation manifest sha256:1a18ddcbb794b2977275a792db2c1b4677e45c94650930ee6b330e262d6c27e8 done
+#20 exporting manifest list sha256:872c1613c9c5e8038f8352287bd4d18691a772b762255f977f1fd04fe5e3a917 done
+#20 naming to docker.io/library/agrodecide-docker-migrate:latest done
+#20 unpacking to docker.io/library/agrodecide-docker-migrate:latest
+#20 unpacking to docker.io/library/agrodecide-docker-migrate:latest 0.5s done
+#20 DONE 2.2s
+
+#21 [api] exporting to image
+#21 exporting layers 1.7s done
+#21 exporting manifest sha256:916837d5885b9cdfa52c71c2234d70ad4063ce473d49d1d5da18bf3f2c13f1a4 done
+#21 exporting config sha256:343ca817f8cf1b2caab9bd186addba4d2e26a2c3ba16dbeaf1dc8b93d164615b done
+#21 exporting attestation manifest sha256:942d887b5d62bf8829f9f30284b942318781ba4deb3217fc3a5aa1b7b77f59ac done
+#21 exporting manifest list sha256:9d245f34daa882a5ccc4988624cfe410ef479ecb20e41bc37876e8aa94fd4ca4 done
+#21 naming to docker.io/library/agrodecide-docker-api:latest done
+#21 unpacking to docker.io/library/agrodecide-docker-api:latest 0.5s done
+#21 DONE 2.2s
+
+#22 [migrate] resolving provenance for metadata file
+#22 DONE 0.0s
+
+#23 [api] resolving provenance for metadata file
+#23 DONE 0.0s
+ Image agrodecide-docker-migrate Built 
+ Image agrodecide-docker-api Built 
+ Network agrodecide-docker_default Creating 
+ Network agrodecide-docker_default Created 
+ Volume agrodecide-docker_datos-db Creating 
+ Volume agrodecide-docker_datos-db Created 
+ Container agrodecide-docker-db-1 Creating 
+ Container agrodecide-docker-adminer-1 Creating 
+ Container agrodecide-docker-db-1 Created 
+ Container agrodecide-docker-migrate-1 Creating 
+ Container agrodecide-docker-adminer-1 Created 
+ Container agrodecide-docker-migrate-1 Created 
+ Container agrodecide-docker-api-1 Creating 
+ Container agrodecide-docker-api-1 Created 
+ Container agrodecide-docker-web-1 Creating 
+ Container agrodecide-docker-web-1 Created 
+ Container agrodecide-docker-db-1 Starting 
+ Container agrodecide-docker-adminer-1 Starting 
+ Container agrodecide-docker-db-1 Started 
+ Container agrodecide-docker-db-1 Waiting 
+ Container agrodecide-docker-adminer-1 Started 
+ Container agrodecide-docker-db-1 Healthy 
+ Container agrodecide-docker-migrate-1 Starting 
+ Container agrodecide-docker-migrate-1 Started 
+ Container agrodecide-docker-migrate-1 Waiting 
+ Container agrodecide-docker-db-1 Waiting 
+ Container agrodecide-docker-db-1 Healthy 
+ Container agrodecide-docker-migrate-1 Exited 
+ Container agrodecide-docker-api-1 Starting 
+ Container agrodecide-docker-api-1 Started 
+ Container agrodecide-docker-web-1 Starting 
+ Container agrodecide-docker-web-1 Started 
+
+$ docker compose ps -a
+NAME                          IMAGE                       COMMAND                  SERVICE   CREATED          STATUS                      PORTS
+agrodecide-docker-adminer-1   adminer                     "entrypoint.sh docke…"   adminer   19 seconds ago   Up 18 seconds               0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp
+agrodecide-docker-api-1       agrodecide-docker-api       "python -m agrodecid…"   api       19 seconds ago   Up 11 seconds (healthy)     0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+agrodecide-docker-db-1        postgres:17                 "docker-entrypoint.s…"   db        19 seconds ago   Up 18 seconds (healthy)     5432/tcp
+agrodecide-docker-migrate-1   agrodecide-docker-migrate   "python -m alembic u…"   migrate   19 seconds ago   Exited (0) 11 seconds ago   
+agrodecide-docker-web-1       nginx:alpine                "/docker-entrypoint.…"   web       19 seconds ago   Up 10 seconds               0.0.0.0:8082->80/tcp, [::]:8082->80/tcp
+
+$ docker compose logs migrate
+migrate-1  | INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+migrate-1  | INFO  [alembic.runtime.migration] Will assume transactional DDL.
+migrate-1  | INFO  [alembic.runtime.migration] Running upgrade  -> 0001_baseline, baseline: esquema relacional completo de AgroDecide 2.0
+migrate-1  | INFO  [alembic.runtime.migration] Running upgrade 0001_baseline -> 0002_prototipo_compat, prototipo_compat: tablas del prototipo sobre PostgreSQL
+migrate-1  | INFO  [alembic.runtime.migration] Running upgrade 0002_prototipo_compat -> 0003_sale_payments, Create immutable sale payment records.
+migrate-1  | INFO  [alembic.runtime.migration] Running upgrade 0003_sale_payments -> 0004_runtime_privileges, Harden runtime privileges after separating migration and app roles.
+
+$ docker compose logs api
+api-1  | API local disponible en http://0.0.0.0:8080
+api-1  | 127.0.0.1 - - [06/Dec/2026 15:03:33] "GET /api/v1/salud HTTP/1.1" 200 46
+

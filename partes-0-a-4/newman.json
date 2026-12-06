@@ -1,0 +1,1591 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "7aaf34d7-f95a-43cf-ad48-58d697fde23d",
+        "name": "1. Salud",
+        "request": {
+          "url": {
+            "path": [
+              "salud"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET",
+          "auth": {
+            "type": "noauth",
+            "noauth": []
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "1b846c3f-777b-41b2-ac67-d55d080c1e6e",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                "pm.test('estado ok', () => pm.expect(pm.response.json().estado).to.eql('ok'));"
+              ],
+              "_lastExecutionId": "f1ae18e6-7a9f-46be-a049-cb3cccf0bc45"
+            }
+          }
+        ]
+      },
+      {
+        "id": "65ef2a6e-2c8f-497e-9cc2-e579b9108062",
+        "name": "2. Inicio de sesión (administrador)",
+        "request": {
+          "url": {
+            "path": [
+              "auth",
+              "login"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"correo\": \"{{correo_admin}}\",\n  \"contrasena\": \"{{contrasena_admin}}\"\n}"
+          },
+          "auth": {
+            "type": "noauth",
+            "noauth": []
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "f788fc7d-00ca-46ee-95a7-753eec096eee",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                "const datos = pm.response.json();",
+                "pm.test('token Bearer', () => pm.expect(datos.token_type).to.eql('Bearer'));",
+                "pm.collectionVariables.set('token', datos.access_token);"
+              ],
+              "_lastExecutionId": "7af24a6e-9930-4fad-8b77-1b5483b9f05f"
+            }
+          }
+        ]
+      },
+      {
+        "id": "18d1ac98-06a2-47c5-a7a1-54f687745ddb",
+        "name": "3. Crear sensor",
+        "request": {
+          "url": {
+            "path": [
+              "sensores"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"nombre\": \"Sensor humedad lote 1 (Lab 8 Docker)\",\n  \"ubicacion\": \"Finca El Tomatal, Boyaca\",\n  \"profundidad_cm\": 20\n}"
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "{{token}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "a7b79b2e-6e31-45f6-900e-ab6b6138aa80",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                "pm.test('encabezado Location', () => pm.response.to.have.header('Location'));",
+                "pm.collectionVariables.set('sensor_id', pm.response.json().id);"
+              ],
+              "_lastExecutionId": "fa766fa8-2578-40fb-82dd-04597f44c70a"
+            }
+          }
+        ]
+      },
+      {
+        "id": "3fe0d6e5-e752-4cae-a5e6-ce03e87ac531",
+        "name": "4. Consultar el sensor creado",
+        "request": {
+          "url": {
+            "path": [
+              "sensores",
+              "{{sensor_id}}"
+            ],
+            "host": [
+              "{{base_url}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET",
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "{{token}}",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "d5b09114-f672-4781-b3d0-1b41a5713802",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                "pm.test('mismo sensor', () => pm.expect(pm.response.json().ubicacion).to.eql('Finca El Tomatal, Boyaca'));"
+              ],
+              "_lastExecutionId": "52230a32-ee89-4c61-a4c9-74ddf40ef469"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [],
+    "variable": [
+      {
+        "type": "any",
+        "value": "http://localhost:8080/api/v1",
+        "key": "base_url"
+      },
+      {
+        "type": "any",
+        "value": "admin@agrodecide.local",
+        "key": "correo_admin"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "contrasena_admin"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "token"
+      },
+      {
+        "type": "any",
+        "value": "",
+        "key": "sensor_id"
+      }
+    ],
+    "info": {
+      "_postman_id": "e5938e32-2a56-4f16-bfb9-c859409cab9d",
+      "name": "AgroDecide · Lab 8 Docker (flujo principal)",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "Salud, inicio de sesión del administrador y creación de un sensor contra la API levantada con Docker Compose. Configure base_url, correo_admin y contrasena_admin (cuenta creada con 'docker compose exec api python -m agrodecide crear-admin').",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "id": "5a450933-7981-4f97-ba5c-15dd5edf8def",
+    "values": [
+      {
+        "type": "any",
+        "value": "6d74955dcef0d292fd8fde3a",
+        "key": "contrasena_admin"
+      }
+    ]
+  },
+  "globals": {
+    "id": "d54433b9-7f24-4b92-9645-6b7604832514",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 4,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 4,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 4,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 4,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 4,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 4,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 26.25,
+      "responseMin": 19,
+      "responseMax": 43,
+      "responseSd": 9.883698700385398,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1796569416061,
+      "completed": 1796569416250
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 4,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "8f0e2d50-8e19-4781-ac08-b3383562163f",
+          "httpRequestId": "3ad03b01-9428-45c7-89f9-11381bc8e17d"
+        },
+        "item": {
+          "id": "7aaf34d7-f95a-43cf-ad48-58d697fde23d",
+          "name": "1. Salud",
+          "request": {
+            "url": {
+              "path": [
+                "salud"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET",
+            "auth": {
+              "type": "noauth",
+              "noauth": []
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "1b846c3f-777b-41b2-ac67-d55d080c1e6e",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('estado ok', () => pm.expect(pm.response.json().estado).to.eql('ok'));"
+                ],
+                "_lastExecutionId": "f1ae18e6-7a9f-46be-a049-cb3cccf0bc45"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "salud"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "4048155f-86fe-4e6b-a521-7db52b9567c7",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "noauth",
+            "noauth": []
+          }
+        },
+        "response": {
+          "id": "cb1765e3-f614-4ddf-a8ec-84de62ec4dc0",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Sun, 06 Dec 2026 15:03:36 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "WSGIServer/0.2 CPython/3.12.16"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "46"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              115,
+              116,
+              97,
+              100,
+              111,
+              34,
+              58,
+              32,
+              34,
+              111,
+              107,
+              34,
+              44,
+              32,
+              34,
+              115,
+              101,
+              114,
+              118,
+              105,
+              99,
+              105,
+              111,
+              34,
+              58,
+              32,
+              34,
+              97,
+              103,
+              114,
+              111,
+              100,
+              101,
+              99,
+              105,
+              100,
+              101,
+              45,
+              97,
+              112,
+              105,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 24,
+          "responseSize": 46
+        },
+        "id": "7aaf34d7-f95a-43cf-ad48-58d697fde23d",
+        "assertions": [
+          {
+            "assertion": "200 OK",
+            "skipped": false
+          },
+          {
+            "assertion": "estado ok",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "ebac8984-e473-4cca-9f22-f9aab2aa18eb",
+          "length": 4,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "d01391f9-eb0c-4b00-b9bd-06c0f07bc0aa"
+        },
+        "item": {
+          "id": "65ef2a6e-2c8f-497e-9cc2-e579b9108062",
+          "name": "2. Inicio de sesión (administrador)",
+          "request": {
+            "url": {
+              "path": [
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"{{correo_admin}}\",\n  \"contrasena\": \"{{contrasena_admin}}\"\n}"
+            },
+            "auth": {
+              "type": "noauth",
+              "noauth": []
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f788fc7d-00ca-46ee-95a7-753eec096eee",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "const datos = pm.response.json();",
+                  "pm.test('token Bearer', () => pm.expect(datos.token_type).to.eql('Bearer'));",
+                  "pm.collectionVariables.set('token', datos.access_token);"
+                ],
+                "_lastExecutionId": "7af24a6e-9930-4fad-8b77-1b5483b9f05f"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "auth",
+              "login"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "92cb36e1-1ff0-49cb-b54a-0c65e8e56452",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "84",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"correo\": \"admin@agrodecide.local\",\n  \"contrasena\": \"6d74955dcef0d292fd8fde3a\"\n}"
+          },
+          "auth": {
+            "type": "noauth",
+            "noauth": []
+          }
+        },
+        "response": {
+          "id": "7debc8fc-3c0d-4d9d-82a5-681191ef3c25",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Sun, 06 Dec 2026 15:03:36 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "WSGIServer/0.2 CPython/3.12.16"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "260"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              97,
+              99,
+              99,
+              101,
+              115,
+              115,
+              95,
+              116,
+              111,
+              107,
+              101,
+              110,
+              34,
+              58,
+              32,
+              34,
+              101,
+              121,
+              74,
+              104,
+              98,
+              71,
+              99,
+              105,
+              79,
+              105,
+              74,
+              73,
+              85,
+              122,
+              73,
+              49,
+              78,
+              105,
+              73,
+              115,
+              73,
+              110,
+              82,
+              53,
+              99,
+              67,
+              73,
+              54,
+              73,
+              107,
+              112,
+              88,
+              86,
+              67,
+              74,
+              57,
+              46,
+              101,
+              121,
+              74,
+              112,
+              99,
+              51,
+              77,
+              105,
+              79,
+              105,
+              74,
+              104,
+              90,
+              51,
+              74,
+              118,
+              90,
+              71,
+              86,
+              106,
+              97,
+              87,
+              82,
+              108,
+              73,
+              105,
+              119,
+              105,
+              89,
+              88,
+              86,
+              107,
+              73,
+              106,
+              111,
+              105,
+              89,
+              87,
+              100,
+              121,
+              98,
+              50,
+              82,
+              108,
+              89,
+              50,
+              108,
+              107,
+              90,
+              83,
+              49,
+              104,
+              99,
+              71,
+              107,
+              105,
+              76,
+              67,
+              74,
+              122,
+              100,
+              87,
+              73,
+              105,
+              79,
+              105,
+              73,
+              120,
+              73,
+              105,
+              119,
+              105,
+              97,
+              87,
+              70,
+              48,
+              73,
+              106,
+              111,
+              120,
+              78,
+              122,
+              107,
+              50,
+              78,
+              84,
+              89,
+              53,
+              78,
+              68,
+              69,
+              50,
+              76,
+              67,
+              74,
+              108,
+              101,
+              72,
+              65,
+              105,
+              79,
+              106,
+              69,
+              51,
+              79,
+              84,
+              89,
+              49,
+              78,
+              122,
+              65,
+              122,
+              77,
+              84,
+              90,
+              57,
+              46,
+              95,
+              72,
+              55,
+              88,
+              114,
+              82,
+              49,
+              90,
+              51,
+              53,
+              80,
+              74,
+              72,
+              71,
+              81,
+              76,
+              73,
+              113,
+              86,
+              95,
+              104,
+              74,
+              89,
+              110,
+              106,
+              97,
+              109,
+              119,
+              97,
+              100,
+              88,
+              90,
+              101,
+              88,
+              89,
+              109,
+              78,
+              111,
+              109,
+              49,
+              52,
+              57,
+              52,
+              34,
+              44,
+              32,
+              34,
+              116,
+              111,
+              107,
+              101,
+              110,
+              95,
+              116,
+              121,
+              112,
+              101,
+              34,
+              58,
+              32,
+              34,
+              66,
+              101,
+              97,
+              114,
+              101,
+              114,
+              34,
+              44,
+              32,
+              34,
+              101,
+              120,
+              112,
+              105,
+              114,
+              101,
+              115,
+              95,
+              105,
+              110,
+              34,
+              58,
+              32,
+              57,
+              48,
+              48,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 43,
+          "responseSize": 260
+        },
+        "id": "65ef2a6e-2c8f-497e-9cc2-e579b9108062",
+        "assertions": [
+          {
+            "assertion": "200 OK",
+            "skipped": false
+          },
+          {
+            "assertion": "token Bearer",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "3ffe1f4d-7e3f-4407-8d96-efdcc37fccf7",
+          "length": 4,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "a32ef912-e1d9-4cce-a4d9-a56ef2418652"
+        },
+        "item": {
+          "id": "18d1ac98-06a2-47c5-a7a1-54f687745ddb",
+          "name": "3. Crear sensor",
+          "request": {
+            "url": {
+              "path": [
+                "sensores"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sensor humedad lote 1 (Lab 8 Docker)\",\n  \"ubicacion\": \"Finca El Tomatal, Boyaca\",\n  \"profundidad_cm\": 20\n}"
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "string",
+                  "value": "{{token}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a7b79b2e-6e31-45f6-900e-ab6b6138aa80",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('201 Created', () => pm.response.to.have.status(201));",
+                  "pm.test('encabezado Location', () => pm.response.to.have.header('Location'));",
+                  "pm.collectionVariables.set('sensor_id', pm.response.json().id);"
+                ],
+                "_lastExecutionId": "fa766fa8-2578-40fb-82dd-04597f44c70a"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "sensores"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhZ3JvZGVjaWRlIiwiYXVkIjoiYWdyb2RlY2lkZS1hcGkiLCJzdWIiOiIxIiwiaWF0IjoxNzk2NTY5NDE2LCJleHAiOjE3OTY1NzAzMTZ9._H7XrR1Z35PJHGQLIqV_hJYnjamwadXZeXYmNom1494",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "36d15a73-e32c-49ce-9de3-f35a5be5a61f",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "121",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"nombre\": \"Sensor humedad lote 1 (Lab 8 Docker)\",\n  \"ubicacion\": \"Finca El Tomatal, Boyaca\",\n  \"profundidad_cm\": 20\n}"
+          },
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhZ3JvZGVjaWRlIiwiYXVkIjoiYWdyb2RlY2lkZS1hcGkiLCJzdWIiOiIxIiwiaWF0IjoxNzk2NTY5NDE2LCJleHAiOjE3OTY1NzAzMTZ9._H7XrR1Z35PJHGQLIqV_hJYnjamwadXZeXYmNom1494",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "2d9c02de-ec95-4774-ad27-bfd4a8316a6f",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Sun, 06 Dec 2026 15:03:36 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "WSGIServer/0.2 CPython/3.12.16"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Location",
+              "value": "/api/v1/sensores/1"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "124"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              44,
+              32,
+              34,
+              110,
+              111,
+              109,
+              98,
+              114,
+              101,
+              34,
+              58,
+              32,
+              34,
+              83,
+              101,
+              110,
+              115,
+              111,
+              114,
+              32,
+              104,
+              117,
+              109,
+              101,
+              100,
+              97,
+              100,
+              32,
+              108,
+              111,
+              116,
+              101,
+              32,
+              49,
+              32,
+              40,
+              76,
+              97,
+              98,
+              32,
+              56,
+              32,
+              68,
+              111,
+              99,
+              107,
+              101,
+              114,
+              41,
+              34,
+              44,
+              32,
+              34,
+              117,
+              98,
+              105,
+              99,
+              97,
+              99,
+              105,
+              111,
+              110,
+              34,
+              58,
+              32,
+              34,
+              70,
+              105,
+              110,
+              99,
+              97,
+              32,
+              69,
+              108,
+              32,
+              84,
+              111,
+              109,
+              97,
+              116,
+              97,
+              108,
+              44,
+              32,
+              66,
+              111,
+              121,
+              97,
+              99,
+              97,
+              34,
+              44,
+              32,
+              34,
+              112,
+              114,
+              111,
+              102,
+              117,
+              110,
+              100,
+              105,
+              100,
+              97,
+              100,
+              95,
+              99,
+              109,
+              34,
+              58,
+              32,
+              50,
+              48,
+              46,
+              48,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 19,
+          "responseSize": 124
+        },
+        "id": "18d1ac98-06a2-47c5-a7a1-54f687745ddb",
+        "assertions": [
+          {
+            "assertion": "201 Created",
+            "skipped": false
+          },
+          {
+            "assertion": "encabezado Location",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "9b53cc53-db31-4f82-94ef-f647a51e659b",
+          "length": 4,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "6b15730b-c6eb-4945-b912-3c115aa969bb"
+        },
+        "item": {
+          "id": "3fe0d6e5-e752-4cae-a5e6-ce03e87ac531",
+          "name": "4. Consultar el sensor creado",
+          "request": {
+            "url": {
+              "path": [
+                "sensores",
+                "{{sensor_id}}"
+              ],
+              "host": [
+                "{{base_url}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "type": "string",
+                  "value": "{{token}}",
+                  "key": "token"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d5b09114-f672-4781-b3d0-1b41a5713802",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('mismo sensor', () => pm.expect(pm.response.json().ubicacion).to.eql('Finca El Tomatal, Boyaca'));"
+                ],
+                "_lastExecutionId": "52230a32-ee89-4c61-a4c9-74ddf40ef469"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "v1",
+              "sensores",
+              "1"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhZ3JvZGVjaWRlIiwiYXVkIjoiYWdyb2RlY2lkZS1hcGkiLCJzdWIiOiIxIiwiaWF0IjoxNzk2NTY5NDE2LCJleHAiOjE3OTY1NzAzMTZ9._H7XrR1Z35PJHGQLIqV_hJYnjamwadXZeXYmNom1494",
+              "system": true
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "991ea947-abce-4991-8239-6ad338d0752a",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "bearer",
+            "bearer": [
+              {
+                "type": "string",
+                "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhZ3JvZGVjaWRlIiwiYXVkIjoiYWdyb2RlY2lkZS1hcGkiLCJzdWIiOiIxIiwiaWF0IjoxNzk2NTY5NDE2LCJleHAiOjE3OTY1NzAzMTZ9._H7XrR1Z35PJHGQLIqV_hJYnjamwadXZeXYmNom1494",
+                "key": "token"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "329f6c9e-7eef-46d5-8bef-d30de457fb84",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Sun, 06 Dec 2026 15:03:36 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "WSGIServer/0.2 CPython/3.12.16"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "124"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              44,
+              32,
+              34,
+              110,
+              111,
+              109,
+              98,
+              114,
+              101,
+              34,
+              58,
+              32,
+              34,
+              83,
+              101,
+              110,
+              115,
+              111,
+              114,
+              32,
+              104,
+              117,
+              109,
+              101,
+              100,
+              97,
+              100,
+              32,
+              108,
+              111,
+              116,
+              101,
+              32,
+              49,
+              32,
+              40,
+              76,
+              97,
+              98,
+              32,
+              56,
+              32,
+              68,
+              111,
+              99,
+              107,
+              101,
+              114,
+              41,
+              34,
+              44,
+              32,
+              34,
+              117,
+              98,
+              105,
+              99,
+              97,
+              99,
+              105,
+              111,
+              110,
+              34,
+              58,
+              32,
+              34,
+              70,
+              105,
+              110,
+              99,
+              97,
+              32,
+              69,
+              108,
+              32,
+              84,
+              111,
+              109,
+              97,
+              116,
+              97,
+              108,
+              44,
+              32,
+              66,
+              111,
+              121,
+              97,
+              99,
+              97,
+              34,
+              44,
+              32,
+              34,
+              112,
+              114,
+              111,
+              102,
+              117,
+              110,
+              100,
+              105,
+              100,
+              97,
+              100,
+              95,
+              99,
+              109,
+              34,
+              58,
+              32,
+              50,
+              48,
+              46,
+              48,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 19,
+          "responseSize": 124
+        },
+        "id": "3fe0d6e5-e752-4cae-a5e6-ce03e87ac531",
+        "assertions": [
+          {
+            "assertion": "200 OK",
+            "skipped": false
+          },
+          {
+            "assertion": "mismo sensor",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 554
+    },
+    "failures": [],
+    "error": null
+  }
+}

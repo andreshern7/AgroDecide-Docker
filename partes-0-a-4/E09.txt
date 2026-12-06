@@ -1,0 +1,147 @@
+$ sed -i 's/API local disponible en/API de AgroDecide disponible en/' agrodecide/__main__.py
+
+$ git diff --stat
+ agrodecide/__main__.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ docker build --progress=plain -t agrodecide-api:0.8.0 . 2>&1 | grep -E '^#[0-9]+ (\[|CACHED|DONE)' 
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/python:3.12
+#2 DONE 0.1s
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.1s
+#4 [internal] load .dockerignore
+#4 DONE 0.0s
+#5 [internal] load build context
+#5 DONE 0.0s
+#6 [build 1/4] FROM docker.io/library/python:3.12@sha256:cdc9be880719e3c7b313f29e76c1ace1732d0c3631bea462a113f8bd210302ab
+#6 DONE 0.0s
+#7 [stage-1 1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 DONE 0.0s
+#5 [internal] load build context
+#5 DONE 0.0s
+#8 [build 2/4] WORKDIR /app
+#8 CACHED
+#9 [build 3/4] COPY . .
+#9 DONE 0.1s
+#10 [build 4/4] RUN pip install --no-cache-dir --prefix=/install -r requirements-2.0.txt  && python -m compileall -q agrodecide backend   # las pruebas ya corren en CI
+#10 DONE 4.5s
+#11 [stage-1 2/9] WORKDIR /app
+#11 CACHED
+#12 [stage-1 3/9] RUN useradd --system --uid 1001 app  && mkdir -p /app/datos && chown app /app/datos   # no ejecutar como root
+#12 CACHED
+#13 [stage-1 4/9] COPY --from=build /install /usr/local
+#13 DONE 0.2s
+#14 [stage-1 5/9] COPY --from=build /app/agrodecide ./agrodecide
+#14 DONE 0.0s
+#15 [stage-1 6/9] COPY --from=build /app/backend ./backend
+#15 DONE 0.0s
+#16 [stage-1 7/9] COPY --from=build /app/alembic ./alembic
+#16 DONE 0.0s
+#17 [stage-1 8/9] COPY --from=build /app/alembic.ini /app/openapi.yaml ./
+#17 DONE 0.0s
+#18 [stage-1 9/9] COPY --from=build /app/database ./database
+#18 DONE 0.0s
+#19 DONE 2.1s
+
+--- Propuesta: Dockerfile.optimizado (copia requirements-2.0.txt e instala ANTES de copiar el código) ---
+
+$ docker build --progress=plain -f Dockerfile.optimizado -t agrodecide-api:opt . 2>&1 | grep -E '^#[0-9]+ (\[|CACHED|DONE)'
+#1 [internal] load build definition from Dockerfile.optimizado
+#1 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/python:3.12
+#2 DONE 0.1s
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.1s
+#4 [internal] load .dockerignore
+#4 DONE 0.0s
+#5 [internal] load build context
+#5 DONE 0.0s
+#6 [build 1/6] FROM docker.io/library/python:3.12@sha256:cdc9be880719e3c7b313f29e76c1ace1732d0c3631bea462a113f8bd210302ab
+#6 DONE 0.0s
+#7 [stage-1 1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 DONE 0.0s
+#8 [stage-1 2/9] WORKDIR /app
+#8 CACHED
+#9 [build 2/6] WORKDIR /app
+#9 CACHED
+#5 [internal] load build context
+#5 DONE 0.0s
+#10 [build 3/6] COPY requirements-2.0.txt .
+#10 DONE 0.1s
+#11 [stage-1 3/9] RUN useradd --system --uid 1001 app  && mkdir -p /app/datos && chown app /app/datos
+#11 DONE 0.2s
+#12 [build 4/6] RUN pip install --no-cache-dir --prefix=/install -r requirements-2.0.txt
+#12 DONE 4.5s
+#13 [build 5/6] COPY . .
+#13 DONE 0.0s
+#14 [build 6/6] RUN python -m compileall -q agrodecide backend
+#14 DONE 0.2s
+#15 [stage-1 4/9] COPY --from=build /install /usr/local
+#15 DONE 0.2s
+#16 [stage-1 5/9] COPY --from=build /app/agrodecide ./agrodecide
+#16 DONE 0.0s
+#17 [stage-1 6/9] COPY --from=build /app/backend ./backend
+#17 DONE 0.0s
+#18 [stage-1 7/9] COPY --from=build /app/alembic ./alembic
+#18 DONE 0.0s
+#19 [stage-1 8/9] COPY --from=build /app/alembic.ini /app/openapi.yaml ./
+#19 DONE 0.0s
+#20 [stage-1 9/9] COPY --from=build /app/database ./database
+#20 DONE 0.0s
+#21 DONE 2.1s
+
+$ sed -i 's/API local disponible en/API de AgroDecide disponible en/' agrodecide/__main__.py
+
+$ docker build --progress=plain -f Dockerfile.optimizado -t agrodecide-api:opt . 2>&1 | grep -E '^#[0-9]+ (\[|CACHED|DONE)'
+#1 [internal] load build definition from Dockerfile.optimizado
+#1 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/python:3.12
+#2 DONE 0.1s
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.1s
+#4 [internal] load .dockerignore
+#4 DONE 0.0s
+#5 [internal] load build context
+#5 DONE 0.0s
+#6 [build 1/6] FROM docker.io/library/python:3.12@sha256:cdc9be880719e3c7b313f29e76c1ace1732d0c3631bea462a113f8bd210302ab
+#6 DONE 0.0s
+#7 [stage-1 1/9] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#7 DONE 0.0s
+#5 [internal] load build context
+#5 DONE 0.0s
+#8 [build 2/6] WORKDIR /app
+#8 CACHED
+#9 [build 3/6] COPY requirements-2.0.txt .
+#9 CACHED
+#10 [build 4/6] RUN pip install --no-cache-dir --prefix=/install -r requirements-2.0.txt
+#10 CACHED
+#11 [build 5/6] COPY . .
+#11 DONE 0.1s
+#12 [build 6/6] RUN python -m compileall -q agrodecide backend
+#12 DONE 0.2s
+#13 [stage-1 2/9] WORKDIR /app
+#13 CACHED
+#14 [stage-1 3/9] RUN useradd --system --uid 1001 app  && mkdir -p /app/datos && chown app /app/datos
+#14 CACHED
+#15 [stage-1 4/9] COPY --from=build /install /usr/local
+#15 CACHED
+#16 [stage-1 5/9] COPY --from=build /app/agrodecide ./agrodecide
+#16 DONE 0.0s
+#17 [stage-1 6/9] COPY --from=build /app/backend ./backend
+#17 DONE 0.0s
+#18 [stage-1 7/9] COPY --from=build /app/alembic ./alembic
+#18 DONE 0.0s
+#19 [stage-1 8/9] COPY --from=build /app/alembic.ini /app/openapi.yaml ./
+#19 DONE 0.0s
+#20 [stage-1 9/9] COPY --from=build /app/database ./database
+#20 DONE 0.0s
+#21 DONE 0.2s
+
+$ docker exec api whoami
+app
+
+$ docker exec api id
+uid=1001(app) gid=999(app) groups=999(app)
+

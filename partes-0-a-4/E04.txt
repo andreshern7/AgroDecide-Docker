@@ -1,0 +1,14 @@
+$ docker exec web sh -c "echo '<meta charset=utf-8><h1>Grupo: Jorge Andrés Hernández García</h1>' > /usr/share/nginx/html/index.html"
+
+$ curl -s http://localhost:8080
+<meta charset=utf-8><h1>Grupo: Jorge Andrés Hernández García</h1>
+
+$ docker rm -f web
+web
+
+$ docker run -d -p 8080:80 --name web nginx:alpine
+3d2840fa224b614820bf1345c5fd140f847f07a00b59493958bf33b70f4250cb
+
+$ curl -s http://localhost:8080 | grep -o '<h1>.*</h1>'
+<h1>Welcome to nginx!</h1>
+
