@@ -64,6 +64,9 @@ class ControladorHTTP:
         ruta = env["PATH_INFO"]
         if ruta == "/openapi.yaml" and metodo == "GET":
             return 200, ARCHIVO_OPENAPI.read_bytes(), [("Content-Type", "application/yaml")]
+        if ruta == PREFIJO + "/salud" and metodo == "GET":
+            # Sonda de salud pública (sin token) para Docker, Compose y el pipeline.
+            return 200, {"estado": "ok", "servicio": "agrodecide-api"}, []
         if ruta == PREFIJO + "/auth/registro" and metodo == "POST":
             return 201, self.identidad.registrar(leer_json(env)), []
         if ruta == PREFIJO + "/auth/login" and metodo == "POST":

@@ -9,6 +9,22 @@ servers:
 security:
 - bearerAuth: []
 paths:
+  /salud:
+    get:
+      tags:
+      - Operación
+      operationId: salud
+      summary: Sonda de salud del servicio
+      description: Responde 200 sin autenticación. La usan Docker, Docker Compose y el pipeline.
+      security: []
+      responses:
+        '200':
+          description: Servicio en ejecución
+          content:
+            application/json:
+              example:
+                estado: ok
+                servicio: agrodecide-api
   /auth/registro:
     post:
       tags:

@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "AgroDecide · Lab 8 Docker (flujo principal)",
+    "description": "Salud, inicio de sesión del administrador y creación de un sensor contra la API levantada con Docker Compose. Configure base_url, correo_admin y contrasena_admin (cuenta creada con 'docker compose exec api python -m agrodecide crear-admin').",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8080/api/v1" },
+    { "key": "correo_admin", "value": "admin@agrodecide.local" },
+    { "key": "contrasena_admin", "value": "" },
+    { "key": "token", "value": "" },
+    { "key": "sensor_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Salud",
+      "request": { "method": "GET", "url": "{{base_url}}/salud", "auth": { "type": "noauth" } },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('200 OK', () => pm.response.to.have.status(200));",
+        "pm.test('estado ok', () => pm.expect(pm.response.json().estado).to.eql('ok'));"
+      ] } }]
+    },
+    {
+      "name": "2. Inicio de sesión (administrador)",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/auth/login",
+        "auth": { "type": "noauth" },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"correo\": \"{{correo_admin}}\",\n  \"contrasena\": \"{{contrasena_admin}}\"\n}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('200 OK', () => pm.response.to.have.status(200));",
+        "const datos = pm.response.json();",
+        "pm.test('token Bearer', () => pm.expect(datos.token_type).to.eql('Bearer'));",
+        "pm.collectionVariables.set('token', datos.access_token);"
+      ] } }]
+    },
+    {
+      "name": "3. Crear sensor",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/sensores",
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Sensor humedad lote 1 (Lab 8 Docker)\",\n  \"ubicacion\": \"Finca El Tomatal, Boyaca\",\n  \"profundidad_cm\": 20\n}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('201 Created', () => pm.response.to.have.status(201));",
+        "pm.test('encabezado Location', () => pm.response.to.have.header('Location'));",
+        "pm.collectionVariables.set('sensor_id', pm.response.json().id);"
+      ] } }]
+    },
+    {
+      "name": "4. Consultar el sensor creado",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/sensores/{{sensor_id}}",
+        "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('200 OK', () => pm.response.to.have.status(200));",
+        "pm.test('mismo sensor', () => pm.expect(pm.response.json().ubicacion).to.eql('Finca El Tomatal, Boyaca'));"
+      ] } }]
+    }
+  ]
+}

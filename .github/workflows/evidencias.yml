@@ -1,0 +1,84 @@
+# Ejecuta los comandos del Laboratorio 8 en un runner con Docker y guarda
+# las salidas (texto y capturas del navegador) en la rama lab8-salidas.
+#  - Partes 0 a 4: al subir una etiqueta evidencias-* (o a mano).
+#  - Parte 5: cuando termina el workflow "Imagen" o con una etiqueta evidencias-p5-*.
+name: Evidencias Lab 8
+on:
+  workflow_dispatch:
+  push:
+    tags: ['evidencias-*']
+  workflow_run:
+    workflows: [Imagen]
+    types: [completed]
+
+permissions:
+  contents: write # solo para publicar las salidas en la rama lab8-salidas
+
+concurrency:
+  group: lab8-salidas
+  cancel-in-progress: false
+
+jobs:
+  partes-0-a-4:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && !startsWith(github.ref_name, 'evidencias-p5'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Herramientas (Playwright para capturas, Newman para la colección Postman)
+        run: |
+          pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium > /dev/null
+          npm install --global --silent newman
+
+      - name: Pasos 0 a 4 del taller
+        env:
+          CAPTURAS: "1"
+          SALIDAS: salidas
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: bash scripts/lab8/evidencias.sh
+
+      - name: Publicar salidas
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/lab8/publicar-salidas.sh salidas partes-0-a-4
+
+  parte-5:
+    if: >-
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
+      (github.event_name == 'push' && startsWith(github.ref_name, 'evidencias-p5'))
+    runs-on: ubuntu-latest
+    env:
+      VERSION: v0.8.0
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Herramientas
+        run: |
+          pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium > /dev/null
+
+      - name: Descargar y ejecutar la imagen publicada (sin docker login)
+        run: |
+          mkdir -p salidas
+          IMAGEN="ghcr.io/${GITHUB_REPOSITORY,,}"
+          corre() { f="salidas/$1"; shift; printf '$ %s\n' "$*" >> "$f"; bash -c "$*" >> "$f" 2>&1; printf '\n' >> "$f"; }
+          corre E18.txt "cat .github/workflows/imagen.yml"
+          corre E19.txt "docker images"
+          corre E19.txt "docker rmi -f $IMAGEN:$VERSION"
+          corre E19.txt "docker run -d -p 8080:8080 --name api -e AGRODECIDE_JWT_SECRET=\$(openssl rand -hex 32) $IMAGEN:$VERSION"
+          for _ in $(seq 1 30); do curl -fsS http://localhost:8080/api/v1/salud >/dev/null 2>&1 && break; sleep 1; done
+          corre E19.txt "docker ps"
+          corre E19.txt "curl -i http://localhost:8080/api/v1/salud"
+          corre E19.txt "docker pull $IMAGEN:latest"
+          corre E19.txt "docker images $IMAGEN"
+          python3 scripts/lab8/capturas.py pagina "https://github.com/${GITHUB_REPOSITORY}/pkgs/container/${IMAGEN##*/}" salidas/E19-paquete.png || true
+          python3 scripts/lab8/capturas.py pagina "https://github.com/${GITHUB_REPOSITORY}/actions/workflows/imagen.yml" salidas/E18-ejecuciones.png || true
+
+      - name: Publicar salidas
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/lab8/publicar-salidas.sh salidas parte-5

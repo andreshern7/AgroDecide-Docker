@@ -1,0 +1,26 @@
+# .dockerignore: lo que NO se copia a la imagen
+.git/
+.github/
+.vscode/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.sqlite3
+*.db
+node_modules/
+# Lo que la API no necesita para ejecutarse
+docs/
+frontend/
+ml/
+postman/
+tests/
+trying MLmobile/
+Dockerfile*
+compose.yaml

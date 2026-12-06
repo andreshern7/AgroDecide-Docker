@@ -41,6 +41,9 @@ def main():
     comandos = analizador.add_subparsers(dest="comando", required=True)
     servir = comandos.add_parser("servir", help="Arrancar la API local")
     servir.add_argument("--puerto", type=int, default=8000)
+    # Por defecto solo escucha en loopback; dentro de un contenedor se usa
+    # AGRODECIDE_HOST=0.0.0.0 para que el puerto publicado (-p) sea alcanzable.
+    servir.add_argument("--host", default=os.environ.get("AGRODECIDE_HOST", "127.0.0.1"))
     registro = comandos.add_parser("crear-admin", help="Crear administrador de forma local")
     registro.add_argument("correo")
     args = analizador.parse_args()
@@ -53,8 +56,8 @@ def main():
             app.identidad.registrar({"correo": args.correo, "contrasena": contrasena}, "administrador")
             print("Administrador creado.")
             return
-        with make_server("127.0.0.1", args.puerto, app) as servidor:
-            print(f"API local disponible en http://127.0.0.1:{servidor.server_port}", flush=True)
+        with make_server(args.host, args.puerto, app) as servidor:
+            print(f"API local disponible en http://{args.host}:{servidor.server_port}", flush=True)
             servidor.serve_forever()
     except (ErrorAPI, ValueError, RuntimeError) as error:
         analizador.error(str(error))

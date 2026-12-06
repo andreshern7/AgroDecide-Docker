@@ -6,12 +6,61 @@ Entregables del Prototipo 2: [depuración con breakpoints](docs/breakpoints.md),
 
 [Repositorio de entrega](https://github.com/JuanDiegoMT/Ingesof2)
 
+> **Laboratorio 8 · Docker.** Este repositorio es la copia (con historial) del proyecto del equipo que usa Jorge Andrés Hernández García para el Laboratorio 8: Dockerfile de dos etapas, `compose.yaml` con PostgreSQL y publicación de la imagen en GitHub Container Registry.
+
 **Integrantes**
 - Juan Diego Mendoza Torres
 - Sergio Tovar Vásquez
 - Oscar Daniel Aguas Quiroz
 - Nicolás Arturo Jaramillo Garrido
 - Jorge Andrés Hernández García
+
+## Ejecutar con Docker Compose (recomendado)
+
+Solo necesita **Docker** (Docker Desktop en Windows/macOS o Docker Engine en Linux). No hace falta instalar Python ni PostgreSQL.
+
+```bash
+git clone https://github.com/andreshern7/AgroDecide-Docker.git
+cd AgroDecide-Docker
+cp .env.example .env        # en Windows PowerShell: Copy-Item .env.example .env
+# edite .env y cambie las contraseñas y JWT_SECRET (openssl rand -hex 32)
+docker compose up -d --build
+docker compose ps           # db "healthy", migrate "Exited (0)", api "healthy"
+curl -i http://localhost:8080/api/v1/salud
+```
+
+Cree la cuenta administradora (pide la contraseña dos veces, de 12 a 128 caracteres):
+
+```bash
+docker compose exec api python -m agrodecide crear-admin admin@agrodecide.local
+```
+
+| Servicio | Qué hace | URL en su equipo |
+| --- | --- | --- |
+| `db` | PostgreSQL 17 con los datos en el volumen `datos-db`; al iniciar por primera vez crea los roles `agro` y `agro_migrator` | (interno, puerto 5432 de la red de Compose) |
+| `migrate` | Aplica el esquema con `alembic upgrade head` usando `agro_migrator` y termina | — |
+| `api` | Backend de AgroDecide sobre PostgreSQL con el rol `agro` | http://localhost:8080/api/v1/salud |
+| `adminer` | Interfaz web de la base (Sistema: PostgreSQL, Servidor: `db`, Usuario: `agro`, Base: `agrodecide`) | http://localhost:8081 |
+| `web` | Cliente web estático servido con `nginx:alpine` | http://localhost:8082 |
+
+Flujo principal en Postman: importe [postman/Lab8-Docker.postman_collection.json](postman/Lab8-Docker.postman_collection.json), ponga `contrasena_admin` y ejecute inicio de sesión y creación de sensor.
+
+Comandos útiles:
+
+```bash
+docker compose logs api     # registros de la API
+docker compose down         # detiene y borra contenedores; los datos siguen en el volumen
+docker compose down -v      # además borra el volumen datos-db: la base vuelve a quedar vacía
+```
+
+La imagen publicada de cada versión etiquetada (`v*`) está en GitHub Container Registry y se ejecuta sin clonar el repositorio:
+
+```bash
+docker run -d -p 8080:8080 -e AGRODECIDE_JWT_SECRET=$(openssl rand -hex 32) ghcr.io/andreshern7/agrodecide-docker:v0.8.0
+curl -i http://localhost:8080/api/v1/salud
+```
+
+Sin `AGRODECIDE_DB_BACKEND=postgres`, el contenedor usa SQLite interno (útil para probar la imagen sola).
 
 ## Tecnologías
 

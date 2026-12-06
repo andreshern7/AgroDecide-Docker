@@ -163,3 +163,8 @@ class PruebasAPI(unittest.TestCase):
         cuerpo, respuesta = self.solicitar("GET", "/openapi.yaml", 200)
         self.assertEqual(respuesta.get("Content-Type"), "application/yaml")
         self.assertEqual(cuerpo, Path("openapi.yaml").read_bytes())
+
+    def test_salud_publica_sin_token(self):
+        cuerpo, _ = self.solicitar("GET", "/salud", 200)
+        self.assertEqual(cuerpo, {"estado": "ok", "servicio": "agrodecide-api"})
+        self.solicitar("POST", "/salud", 404)

@@ -1,0 +1,11 @@
+# Versión de UNA sola etapa, solo para comparar tamaños (Parte 2, punto d).
+# Equivale a "solo FROM eclipse-temurin:21-jdk" del taller: imagen completa
+# de construcción, con compiladores y cabeceras, también en ejecución.
+FROM python:3.12
+WORKDIR /app
+COPY . .
+RUN pip install --no-cache-dir -r requirements-2.0.txt
+ENV AGRODECIDE_HOST=0.0.0.0 AGRODECIDE_DB_PATH=/app/agrodecide.sqlite3
+EXPOSE 8080
+ENTRYPOINT ["python", "-m", "agrodecide"]
+CMD ["servir", "--puerto", "8080"]
